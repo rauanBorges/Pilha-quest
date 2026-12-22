@@ -1,0 +1,7 @@
+{
+  "appId": "com.rauanborges.pilhaquest",
+  "appName": "Pilha Quest",
+  "webDir": "www",
+  "backgroundColor": "#120a30",
+  "android": { "allowMixedContent": false }
+}
