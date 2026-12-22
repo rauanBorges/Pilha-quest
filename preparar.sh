@@ -14,3 +14,18 @@ sed -i "s/versionCode 1\b/versionCode $N/; s/versionName \"1.0\"/versionName \"1
 sed -i '0,/<activity/s//<activity\n            android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
 grep -q "versionCode $N" android/app/build.gradle
 grep -q 'screenOrientation="portrait"' android/app/src/main/AndroidManifest.xml
+
+# Assina sempre com a mesma chave, para uma versão nova instalar por cima da antiga
+cat >> android/app/build.gradle <<'G'
+
+android {
+    signingConfigs {
+        debug {
+            storeFile file("../../icons/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+}
+G
