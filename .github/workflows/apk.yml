@@ -26,6 +26,12 @@ jobs:
       - name: Instalar Capacitor
         run: npm install
 
+      - name: Testar o servidor das salas
+        continue-on-error: true
+        run: |
+          npm install --no-save ws@8 mqtt@5.18.1
+          node testar-sala.js
+
       - name: Criar projeto Android
         run: |
           npx cap add android
